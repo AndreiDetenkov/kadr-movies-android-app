@@ -31,7 +31,10 @@ android {
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val tmdbToken = localProperties.getProperty("TMDB_TOKEN")?.trim('"') ?: ""
+        val tmdbToken = localProperties.getProperty("TMDB_TOKEN")?.trim()?.trim('"').orEmpty()
+        if (tmdbToken.isEmpty()) {
+            logger.warn("ВНИМАНИЕ: TMDB_TOKEN не задан или пустой в local.properties!")
+        }
         buildConfigField("String", "TMDB_TOKEN", "\"$tmdbToken\"")
     }
 
