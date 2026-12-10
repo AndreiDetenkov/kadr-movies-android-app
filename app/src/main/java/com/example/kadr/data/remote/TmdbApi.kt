@@ -14,5 +14,5 @@ interface TmdbApi {
     suspend fun GetUpcomingMovies(
         @Query("language") language: String = "ru-RU",
         @Query("page") page: Int = 1
-    ) : MoviesResponse
+    ): MoviesResponse
 }
