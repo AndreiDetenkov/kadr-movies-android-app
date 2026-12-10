@@ -10,7 +10,7 @@ data class MovieDto(
     @SerialName("poster_path") val posterPath: String? = null,
     @SerialName("vote_average") val voteAverage: Double = 0.0,
     @SerialName("vote_count") val voteCount: Int = 0,
-    @SerialName("release_date") val releaseDate: String? = "",
+    @SerialName("release_date") val releaseDate: String? = null,
 )
 
 @Serializable
