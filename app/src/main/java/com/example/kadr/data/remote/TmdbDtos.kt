@@ -11,6 +11,7 @@ data class MovieDto(
     @SerialName("vote_average") val voteAverage: Double = 0.0,
 )
 
+@Serializable
 data class MoviesResponse(
     val page: Int,
     val results: List<MovieDto>,
