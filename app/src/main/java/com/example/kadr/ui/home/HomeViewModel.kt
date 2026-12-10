@@ -21,7 +21,7 @@ class HomeViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = try {
                 val response = TmdbClient.api.getPopularMovies()
-                HomeUiState.Success(response.results)
+                HomeUiState.Success(response.results.map { it.toUi() })
             } catch (e: Exception) {
                 HomeUiState.Error(e.message ?: "Не удалось загрузить фильмы")
             }
