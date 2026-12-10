@@ -23,7 +23,7 @@ class HomeViewModel : ViewModel() {
                 val response = TmdbClient.api.getPopularMovies()
                 HomeUiState.Success(response.results)
             } catch (e: Exception) {
-                HomeUiState.Error(e.message ?: "Can't load popular movies")
+                HomeUiState.Error(e.message ?: "Не удалось загрузить фильмы")
             }
         }
     }

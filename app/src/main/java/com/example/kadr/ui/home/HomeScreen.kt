@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import java.util.Locale
 
 @Composable
 fun HomeScreen(
@@ -54,8 +55,21 @@ fun HomeScreen(
             ) {
                 items(s.movies, key = { it.id }) { movie ->
                     Text(
-                        text = "${movie.title} - ${movie.voteAverage}",
+                        text = "${movie.title} - ${
+                            "%.1f".format(
+                                Locale.US,
+                                movie.voteAverage
+                            )
+                        }",
                         style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Text(
+                        text = "Голосов: ${movie.voteCount}",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = "Дата релиза: ${movie.releaseDate}",
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
             }
