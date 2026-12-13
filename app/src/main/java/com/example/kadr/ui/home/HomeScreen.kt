@@ -70,6 +70,12 @@ fun HomeScreen(
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
+                        movie.posterUrl?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
                     }
                 }
             }

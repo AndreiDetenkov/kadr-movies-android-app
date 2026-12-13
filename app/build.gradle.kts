@@ -16,7 +16,9 @@ val localProperties = Properties().apply {
 android {
     namespace = "com.example.kadr"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     buildFeatures {
