@@ -60,13 +60,13 @@ fun HomeScreen(
                         )
                         movie.rating?.let {
                             Text(
-                                text = "Рейтинг: ${movie.rating}",
+                                text = "Рейтинг: $it",
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
                         movie.year?.let {
                             Text(
-                                text = movie.year,
+                                text = it,
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
