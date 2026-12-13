@@ -18,5 +18,5 @@ fun MovieDto.toUi(): MovieUi = MovieUi(
     title = title,
     rating = if (voteCount > 0) "%.1f".format(Locale.US, voteAverage) else null,
     year = releaseDate?.take(4)?.ifEmpty { null },
-    posterUrl = posterPath.let { POSTER_BASE + it }
+    posterUrl = posterPath?.let { POSTER_BASE + it }
 )
